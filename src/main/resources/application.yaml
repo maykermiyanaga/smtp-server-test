@@ -1,0 +1,207 @@
+spring:
+  application:
+    name: smtp-server-test
+
+# ==============================================================================
+# SMTP SERVER TEST - APPLICATION CONFIGURATION
+# ==============================================================================
+#
+# Configure as propriedades abaixo para testar sua conexão SMTP.
+# Após configurar, execute: ./mvnw spring-boot:run
+#
+# ==============================================================================
+
+# ==============================================================================
+# CONFIGURAÇÃO SMTP
+# ==============================================================================
+smtp:
+  # Servidor SMTP (exemplos: smtp.gmail.com, smtp.office365.com, smtp.sendgrid.net)
+  host: smtp.gmail.com
+
+  # Porta SMTP (587 para TLS/STARTTLS, 465 para SSL, 25 para não seguro)
+  port: 587
+
+  # Credenciais de autenticação
+  # IMPORTANTE: Para Gmail, use uma "Senha de App" ao invés da senha normal
+  # Gerar em: https://myaccount.google.com/apppasswords
+  username: seu-email@gmail.com
+  password: sua-senha-ou-senha-de-app
+
+  # Configurações de segurança
+  # Para porta 587, use: use-tls=true, use-ssl=false
+  # Para porta 465, use: use-tls=false, use-ssl=true
+  use-tls: true
+  use-ssl: false
+
+  # Remetente (geralmente o mesmo que smtp.username)
+  from: seu-email@gmail.com
+
+  # Destinatário do email de teste
+  to: destino@example.com
+
+  # Assunto do email
+  subject: Teste SMTP - Porta 587 com TLS
+
+  # Habilitar debug detalhado do JavaMail (mostra toda comunicação SMTP)
+  debug: true
+
+# ==============================================================================
+# CONFIGURAÇÃO DE LOGGING
+# ==============================================================================
+logging:
+  level:
+    root: INFO
+    br.com.mayker.smtp_server_test: DEBUG
+    jakarta.mail: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+# ==============================================================================
+# TEMPLATES DE CONFIGURAÇÃO PARA DIFERENTES PROVEDORES
+# ==============================================================================
+
+# -----------------------------------------------------------------------------
+# GMAIL (Porta 587 - TLS/STARTTLS) - RECOMENDADO
+# -----------------------------------------------------------------------------
+# smtp:
+#   host: smtp.gmail.com
+#   port: 587
+#   username: seu-email@gmail.com
+#   password: sua-senha-de-app
+#   use-tls: true
+#   use-ssl: false
+#   from: seu-email@gmail.com
+#   to: destino@example.com
+#
+# IMPORTANTE: Gmail requer "Senha de App" com autenticação de 2 fatores
+# Gerar em: https://myaccount.google.com/apppasswords
+
+# -----------------------------------------------------------------------------
+# GMAIL (Porta 465 - SSL) - ALTERNATIVA
+# -----------------------------------------------------------------------------
+# smtp:
+#   host: smtp.gmail.com
+#   port: 465
+#   username: seu-email@gmail.com
+#   password: sua-senha-de-app
+#   use-tls: false
+#   use-ssl: true
+
+# -----------------------------------------------------------------------------
+# MICROSOFT OUTLOOK / OFFICE 365 (Porta 587 - TLS)
+# -----------------------------------------------------------------------------
+# smtp:
+#   host: smtp.office365.com
+#   port: 587
+#   username: seu-email@outlook.com
+#   password: sua-senha
+#   use-tls: true
+#   use-ssl: false
+
+# -----------------------------------------------------------------------------
+# SENDGRID (Porta 587 - TLS)
+# -----------------------------------------------------------------------------
+# smtp:
+#   host: smtp.sendgrid.net
+#   port: 587
+#   username: apikey
+#   password: SG.xxxxxxxxxxxxxxxxxxxxxxxx
+#   use-tls: true
+#   use-ssl: false
+
+# -----------------------------------------------------------------------------
+# MAILGUN (Porta 587 - TLS)
+# -----------------------------------------------------------------------------
+# smtp:
+#   host: smtp.mailgun.org
+#   port: 587
+#   username: postmaster@seu-dominio.mailgun.org
+#   password: sua-senha-mailgun
+#   use-tls: true
+#   use-ssl: false
+
+# -----------------------------------------------------------------------------
+# AMAZON SES (Porta 587 - TLS)
+# -----------------------------------------------------------------------------
+# smtp:
+#   host: email-smtp.us-east-1.amazonaws.com
+#   port: 587
+#   username: seu-smtp-username
+#   password: seu-smtp-password
+#   use-tls: true
+#   use-ssl: false
+
+# -----------------------------------------------------------------------------
+# SERVIDOR SMTP GENÉRICO (Porta 25 - Sem SSL/TLS)
+# -----------------------------------------------------------------------------
+# smtp:
+#   host: mail.seuservidor.com
+#   port: 25
+#   username: usuario@seuservidor.com
+#   password: sua-senha
+#   use-tls: false
+#   use-ssl: false
+# AVISO: Não recomendado para produção (sem criptografia)
+
+# ==============================================================================
+# SOLUÇÃO DE PROBLEMAS COMUNS
+# ==============================================================================
+#
+# PROBLEMA 1: "Could not convert socket to TLS"
+# SOLUÇÃO:
+#   - Verifique se o servidor suporta STARTTLS na porta configurada
+#   - Para porta 587, certifique-se que use-tls=true e use-ssl=false
+#   - Para porta 465, use use-tls=false e use-ssl=true
+#
+# PROBLEMA 2: "Authentication failed"
+# SOLUÇÃO:
+#   - Gmail: Use "Senha de App" ao invés da senha normal
+#   - Outlook: Certifique-se que SMTP está habilitado na conta
+#   - Verifique se as credenciais estão corretas
+#
+# PROBLEMA 3: "SSLHandshakeException"
+# SOLUÇÃO:
+#   - Verifique a versão do Java (recomendado Java 11+)
+#   - Certifique-se que os certificados estão atualizados
+#   - O código já configura TLSv1.2 e TLSv1.3
+#
+# PROBLEMA 4: "Connection refused" ou "Timeout"
+# SOLUÇÃO:
+#   - Verifique se a porta está correta
+#   - Verifique firewall/proxy bloqueando a conexão
+#   - Teste conectividade: telnet smtp.gmail.com 587
+#
+# PROBLEMA 5: Email não chega
+# SOLUÇÃO:
+#   - Verifique pasta de spam/lixo eletrônico
+#   - Verifique logs para confirmar envio bem-sucedido
+#   - Aguarde alguns minutos (delay do servidor)
+#
+# ==============================================================================
+
+# ==============================================================================
+# NOTAS ADICIONAIS
+# ==============================================================================
+#
+# 1. PORTAS SMTP COMUNS:
+#    - 25   : SMTP tradicional (geralmente sem criptografia)
+#    - 587  : SMTP com STARTTLS (TLS) - RECOMENDADO
+#    - 465  : SMTP com SSL (SMTPS)
+#    - 2525 : Alternativa para 587 (alguns provedores)
+#
+# 2. TLS vs SSL:
+#    - TLS (STARTTLS): Inicia conexão não criptografada e depois "upgradeia" para TLS
+#    - SSL (SMTPS): Conexão criptografada desde o início
+#    - TLS é mais moderno e recomendado (porta 587)
+#
+# 3. DEBUG:
+#    - smtp.debug=true mostra TODA a comunicação SMTP no console
+#    - Muito útil para diagnosticar problemas de conexão
+#    - Desabilite em produção por questões de segurança
+#
+# 4. GMAIL - REQUISITOS:
+#    - Habilitar autenticação de 2 fatores
+#    - Criar "Senha de App" específica para esta aplicação
+#    - Link: https://myaccount.google.com/apppasswords
+#
+# ==============================================================================
